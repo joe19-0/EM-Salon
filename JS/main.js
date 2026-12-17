@@ -9,8 +9,13 @@ $$('img,video').forEach(m => {
 });
 
 /* ---------- النافبار (موبايل) ---------- */
-$('#burger').onclick = () => $('#menu').classList.toggle('open');
-$$('#menu a').forEach(a => a.onclick = () => $('#menu').classList.remove('open'));
+const burger = $('#burger'), menu = $('#menu');
+const setMenuOpen = open => {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+};
+burger.onclick = () => setMenuOpen(!menu.classList.contains('open'));
+$$('#menu a').forEach(a => a.onclick = () => setMenuOpen(false));
 
 /* ---------- تبويبات الخدمات ---------- */
 $$('[data-target]').forEach(btn => btn.onclick = () => {
@@ -28,36 +33,41 @@ $$('[data-filter]').forEach(btn => btn.onclick = () => {
 });
 
 /* ---------- Lightbox ---------- */
-const lb = $('#lb'), lbIn = $('#lbIn');
-$('#galGrid').onclick = e => {
-    const card = e.target.closest('.gal');
+const lb = $('#lb'), lbIn = $('#lbIn'), lbClose = $('#lb button');
+let lastFocused = null;
+const openLightbox = card => {
     if (!card) return;
     const m = card.querySelector('img,video');
     if (!m || m.style.display === 'none') return;
-    lbIn.innerHTML = m.tagName === 'VIDEO'
-        ? `<video src="${m.getAttribute('src')}" controls autoplay playsinline></video>`
-        : `<img src="${m.getAttribute('src')}" alt="">`;
+    lastFocused = document.activeElement;
+    if (m.tagName === 'VIDEO') {
+        lbIn.innerHTML = `<video src="${m.getAttribute('src')}" controls autoplay playsinline></video>`;
+    } else {
+        const img = document.createElement('img');
+        img.src = m.getAttribute('src');
+        img.alt = m.alt || '';
+        lbIn.innerHTML = '';
+        lbIn.appendChild(img);
+    }
     lb.classList.add('on');
+    lbClose?.focus();
 };
-const closeLb = () => { lb.classList.remove('on'); lbIn.innerHTML = ''; };
-lb.onclick = e => { if (e.target === lb || e.target.tagName === 'BUTTON') closeLb(); };
+const closeLb = () => {
+    if (!lb.classList.contains('on')) return;
+    lb.classList.remove('on');
+    lbIn.innerHTML = '';
+    lastFocused?.focus?.();
+    lastFocused = null;
+};
+$('#galGrid').onclick = e => openLightbox(e.target.closest('.gal'));
+$('#placeGrid').onclick = e => openLightbox(e.target.closest('.pl'));
+lb.onclick = e => { if (e.target === lb || e.target === lbClose) closeLb(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
-
-/* ---------- صور المكان: فتح في الـ Lightbox ---------- */
-$('#placeGrid').onclick = e => {
-    const card = e.target.closest('.pl');
-    if (!card) return;
-    const m = card.querySelector('img,video');
-    if (!m || m.style.display === 'none') return;
-    lbIn.innerHTML = m.tagName === 'VIDEO'
-        ? `<video src="${m.getAttribute('src')}" controls autoplay playsinline></video>`
-        : `<img src="${m.getAttribute('src')}" alt="">`;
-    lb.classList.add('on');
-};
 
 /* ---------- أدوات: تحكم الفيديو ---------- */
 $$('.tool').forEach(card => {
     const v = card.querySelector('video');
+    if (!v) return;
     const pp = card.querySelector('.pp'), mt = card.querySelector('.mt');
     if (pp) {
         pp.onclick = () => {
@@ -186,7 +196,7 @@ form.onsubmit = e => {
 💈 الحلاق: ${f.get('barber')}
 🗓️ الموعد: ${when}`;
 
-    window.open(`https://wa.me/${number}?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 
     /* منع الضغط المتكرر */
     submitBtn.disabled = true;
@@ -195,31 +205,26 @@ form.onsubmit = e => {
     setTimeout(() => { submitBtn.disabled = false; submitBtn.textContent = oldText; }, 3000);
 };
 
-/* ---------- نسخ رقم المحفظة ---------- */
-$('#copyBtn').onclick = async e => {
-    const btn = e.target, num = $('#walNum').textContent.trim();
-    try { await navigator.clipboard.writeText(num); }
-    catch {
-        const i = document.createElement('input');
-        i.value = num; document.body.appendChild(i); i.select();
-        document.execCommand('copy'); i.remove();
-    }
-    btn.textContent = 'تم النسخ ✓';
-    setTimeout(() => btn.textContent = 'نسخ الرقم', 1800);
-};
-
-/* ---------- إنستا باي: نسخ اليوزر ---------- */
-$('#ipCopy').onclick = async e => {
-    const btn = e.target, txt = $('#ipUser').textContent.trim();
-    try { await navigator.clipboard.writeText(txt); }
-    catch {
-        const i = document.createElement('input');
-        i.value = txt; document.body.appendChild(i); i.select();
-        document.execCommand('copy'); i.remove();
-    }
-    btn.textContent = 'تم النسخ ✓';
-    setTimeout(() => btn.textContent = 'نسخ اليوزر', 1800);
-};
+/* ---------- نسخ النصوص (المحفظة وإنستا باي) ---------- */
+function bindCopy(btnSelector, textSelector, defaultLabel) {
+    const btn = $(btnSelector);
+    if (!btn) return;
+    let timer;
+    btn.onclick = async () => {
+        const txt = $(textSelector).textContent.trim();
+        try { await navigator.clipboard.writeText(txt); }
+        catch {
+            const i = document.createElement('input');
+            i.value = txt; document.body.appendChild(i); i.select();
+            document.execCommand('copy'); i.remove();
+        }
+        clearTimeout(timer);
+        btn.textContent = 'تم النسخ ✓';
+        timer = setTimeout(() => btn.textContent = defaultLabel, 1800);
+    };
+}
+bindCopy('#copyBtn', '#walNum', 'نسخ الرقم');
+bindCopy('#ipCopy', '#ipUser', 'نسخ اليوزر');
 
 /* ---------- إنستا باي: إظهار/إخفاء الـ QR ---------- */
 $('#qrToggle').onclick = () => {
@@ -263,7 +268,11 @@ animItems.forEach(el => {
 const audio = $('#bg'), snd = $('#snd');
 const KEY = 'em_audio_played';
 audio.volume = .5;
-const refreshIcon = () => snd.textContent = audio.paused ? '🔇' : '🔊';
+const refreshIcon = () => {
+    const playing = !audio.paused;
+    snd.textContent = playing ? '🔊' : '🔇';
+    snd.setAttribute('aria-pressed', String(playing));
+};
 audio.addEventListener('play', refreshIcon);
 audio.addEventListener('pause', refreshIcon);
 

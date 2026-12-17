@@ -1,4 +1,5 @@
 :root {
+    color-scheme: dark;
     --bg: #1C1E21;
     --bg2: #25282C;
     --silver: #C0C4C8;
@@ -44,6 +45,13 @@ video {
 a {
     color: inherit;
     text-decoration: none
+}
+
+a:focus-visible,
+button:focus-visible,
+.tab:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px
 }
 
 section {
@@ -191,6 +199,10 @@ nav>.btn {
     padding: 8px 20px
 }
 
+nav ul li.mob-book {
+    display: none
+}
+
 .burger {
     display: none;
     background: none;
@@ -204,6 +216,7 @@ nav>.btn {
 #home {
     position: relative;
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -258,6 +271,10 @@ nav>.btn {
 
 /* طبقة التظليل بتظهر تدريجي كمان */
 .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(28, 30, 33, .55), rgba(28, 30, 33, .9));
     animation: heroShade 1.8s var(--ease) both
 }
 
@@ -269,13 +286,6 @@ nav>.btn {
     to {
         opacity: 1
     }
-}
-
-.hero-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(rgba(28, 30, 33, .55), rgba(28, 30, 33, .9))
 }
 
 .hero .logo b {
@@ -365,12 +375,12 @@ section.alt .tab {
 /* grid & cards */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 20px
 }
 
 .grid.wide {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))
 }
 
 .card {
@@ -465,6 +475,31 @@ section.alt .card {
     z-index: 3
 }
 
+.play-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(28, 30, 33, .78);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    z-index: 3;
+    pointer-events: none;
+    transition: transform var(--t) var(--ease), background var(--t) var(--ease)
+}
+
+.is-video:hover .play-badge {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: rgba(28, 30, 33, .92)
+}
+
 #lb {
     position: fixed;
     inset: 0;
@@ -533,16 +568,11 @@ section.alt .card {
     aspect-ratio: 16/9
 }
 
+.vwrap img,
 .vwrap video {
     width: 100%;
     height: 100%;
     object-fit: cover
-}
-
-.vwrap img.tool1,
-.vwrap img.tool2 {
-    height: 500px;
-    width: 100%;
 }
 
 .ctrl {
@@ -621,6 +651,11 @@ select:focus {
     outline: 0;
     border-color: var(--gold);
     box-shadow: 0 0 12px rgba(197, 168, 128, .2)
+}
+
+::placeholder {
+    color: var(--muted);
+    opacity: .75
 }
 
 /* payment */
@@ -951,13 +986,23 @@ footer {
     }
 
     nav ul.open {
-        max-height: 420px;
+        max-height: 460px;
         padding: 10px 5%
     }
 
     nav ul li {
         padding: 10px 0;
         border-bottom: 1px solid rgba(192, 196, 200, .1)
+    }
+
+    nav ul li.mob-book {
+        display: block;
+        border-bottom: 0
+    }
+
+    nav ul li.mob-book a {
+        color: var(--gold);
+        font-weight: 700
     }
 
     nav>.btn {
@@ -978,9 +1023,16 @@ footer {
         grid-auto-rows: 150px;
         gap: 10px
     }
+}
 
-    .pl.big {
-        grid-row: span 2
+@media(max-width:480px) {
+    .ip-user span {
+        font-size: .95rem;
+        word-break: break-all
+    }
+
+    .num {
+        font-size: 1.35rem
     }
 }
 
