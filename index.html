@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EM Beauty Center & Salon</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <!-- ✏️ ملف الأغنية (الصوت بيشتغل مرة واحدة في الجلسة) -->
+    <audio id="bg" loop preload="auto" src="audio/barberMusic.m4a.mp4"></audio>
+    <button id="snd" aria-label="تشغيل/كتم الصوت">🔇</button>
+
+    <!-- ================= النافبار ================= -->
+    <nav>
+        <!-- ✏️ لو عندك لوجو صورة: امسح اللي جوه <a> وحط <img src="images/logo.png" alt="EM"> -->
+        <a href="#home" class="logo"><b>EM</b><small>BEAUTY CENTER &amp; SALON</small></a>
+        <button class="burger" id="burger" aria-label="القائمة">☰</button>
+        <ul id="menu">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#gallery">المعرض</a></li>
+            <li><a href="#team">الفريق</a></li>
+            <li><a href="#place">المكان</a></li>
+            <li><a href="#tools">الأدوات</a></li>
+            <li><a href="#pay">الدفع</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <a href="#booking" class="btn gold">احجز الآن</a>
+    </nav>
+
+    <!-- ================= الهيرو ================= -->
+    <section id="home">
+        <div class="hero-bg">
+            <!-- ✏️ [SALON_HERO_MEDIA] اختار صورة أو فيديو (واحد بس) -->
+            <img src="images/salon-img4.jpg" alt="">
+            <!-- <video src="images/intro.mp4" autoplay muted loop playsinline></video> -->
+        </div>
+        <div class="hero rv">
+            <div class="logo"><b>EM</b><small>BEAUTY CENTER &amp; SALON</small></div>
+            <!-- ✏️ [SALON_DESCRIPTION] -->
+            <p>أناقة بتفاصيل احترافية… قصّة تليق بك وتجربة عناية تستحقها.</p>
+            <!-- ✏️ [WORKING_HOURS] -->
+            <div class="badge">🕒 يوميًا من 12:30 بعد الظهر حتى 2:00 صباحًا</div><br>
+            <div class="btns">
+                <!-- ✏️ [WHATSAPP_NUMBER] بالصيغة الدولية بدون + (مصر: 20 + الرقم بدون الصفر) -->
+                <a class="btn gold" href="https://wa.me/201060300013?text=السلام%20عليكم،%20عايز%20احجز%20ميعاد"
+                    target="_blank" rel="noopener">احجز عبر واتساب</a>
+                <a class="btn" href="#gallery">استكشاف القصات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= الخدمات ================= -->
+    <section id="services">
+        <div class="wrap rv">
+            <h2 class="title">خدماتنا</h2>
+            <p class="sub">عناية متكاملة بأعلى مستوى</p>
+            <div class="tabs">
+                <button class="tab on" data-target="svc-men">قسم الرجال</button>
+                <button class="tab" data-target="svc-kids">قسم الأطفال</button>
+            </div>
+
+            <!-- ✏️ غيّر الخدمات والأسعار زي ما تحب -->
+            <div class="grid panel" id="svc-men">
+                <div class="card">
+                    <h3>قصّة شعر</h3>
+                    <p>قصّات عصرية وكلاسيكية بحسب شكل الوجه</p><span class="price">100 ج</span>
+                </div>
+                <div class="card">
+                    <h3>تحديد الذقن</h3>
+                    <p>تهذيب وتحديد دقيق بالموس</p><span class="price">60 ج</span>
+                </div>
+                <div class="card">
+                    <h3>عناية بالبشرة</h3>
+                    <p>تنظيف عميق وترطيب</p><span class="price">150 ج</span>
+                </div>
+                <div class="card">
+                    <h3>جروومنج كامل</h3>
+                    <p>قصّة + ذقن + عناية</p><span class="price">250 ج</span>
+                </div>
+            </div>
+
+            <div class="grid panel" id="svc-kids" hidden>
+                <div class="card">
+                    <h3>قصّة أطفال</h3>
+                    <p>قصّات أنيقة في أجواء مرحة</p><span class="price">80 ج</span>
+                </div>
+                <div class="card">
+                    <h3>قصّة + تصفيف</h3>
+                    <p>إطلالة كاملة للمناسبات</p><span class="price">110 ج</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= المعرض ================= -->
+    <section id="gallery" class="alt">
+        <div class="wrap rv">
+            <h2 class="title">معرض القصات</h2>
+            <p class="sub">من أعمالنا وعروضنا</p>
+            <div class="tabs">
+                <button class="tab on" data-filter="all">الكل</button>
+                <button class="tab" data-filter="men">رجال</button>
+                <button class="tab" data-filter="kids">أطفال</button>
+            </div>
+
+            <div class="grid" id="galGrid">
+                <!-- ✏️ data-cat = men أو kids — للصورة استخدم <img> وللفيديو استخدم <video muted> -->
+                <div class="card gal ph-box" data-cat="men"><span class="tag">رجال</span><img src="images/customer1.jpg"
+                        alt=""></div>
+                <div class="card gal ph-box" data-cat="men"><span class="tag">رجال</span><img src="images/customer2.jpg"
+                        alt=""></div>
+                <div class="card gal ph-box" data-cat="kids"><span class="tag">أطفال</span><img
+                        src="images/customer-kid1.jpg" alt=""></div>
+                <div class="card gal ph-box" data-cat="men"><span class="tag">رجال</span><img src="images/customer4.jpg"
+                        alt=""></div>
+                <div class="card gal ph-box" data-cat="men"><span class="tag">رجال</span><img src="images/customer5.jpg"
+                        alt=""></div>
+                <div class="card gal ph-box" data-cat="kids"><span class="tag">أطفال</span><img
+                        src="images/customer-kid4.jpg" alt=""></div>
+                <div class="card gal ph-box" data-cat="men"><span class="tag">رجال</span><video
+                        src="images/customer3.mp4" muted playsinline></video></div>
+                <div class="card gal ph-box" data-cat="kids"><span class="tag">أطفال</span><img
+                        src="images/customer-kid2.jpg" alt=""></div>
+                <!-- انسخ سطر وكرره لإضافة صور أكتر -->
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة عرض الصور (Lightbox) -->
+    <div id="lb"><button aria-label="إغلاق">×</button>
+        <div id="lbIn"></div>
+    </div>
+
+    <!-- ================= الفريق ================= -->
+    <section id="team">
+        <div class="wrap rv">
+            <h2 class="title">الفريق والمدير</h2>
+            <p class="sub">أيادي خبيرة تهتم بأدق التفاصيل</p>
+            <div class="grid">
+                <!-- ✏️ [TEAM_PHOTOS] الاسم والتخصص والصورة. أسماء الحلاقين بتظهر تلقائيًا في فورم الحجز -->
+                <div class="card team">
+                    <div class="avatar ph-box"><img src="images/manager1.jpg" alt=""></div>
+                    <h3>مـحـمـد</h3><span class="role">مـديـر الـصـالـون و اللإشـراف الـعـام</span>
+                </div>
+                <div class="card team">
+                    <div class="avatar ph-box"><img src="images/barber1.jpg" alt=""></div>
+                    <h3>بـكَّــــــــــار</h3><span class="role">مـتـخـصـص قـصَّـات رجـالـي</span>
+                </div>
+                <div class="card team">
+                    <div class="avatar ph-box"><img src="images/barber2.jpg" alt=""></div>
+                    <h3>مـصـطـفـى</h3><span class="role">مـصـفـف شـعـر مـحـتـرف</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= صور المكان ================= -->
+    <section id="place">
+        <div class="wrap rv">
+            <h2 class="title">مكاننا</h2>
+            <p class="sub">أجواء مريحة وتجهيزات على مستوى</p>
+
+            <div class="place-grid" id="placeGrid">
+                <!-- ✏️ أول صورة هتبان كبيرة (class="big")، وممكن تضيف class="wide" لأي صورة عشان تتمدد بالعرض -->
+                <figure class="card pl big ph-box">
+                    <img src="images/salon-img5.jpg" alt="">
+                    <figcaption>الاستقبال</figcaption>
+                </figure>
+                <figure class="card pl ph-box">
+                    <img src="images/salon-img1.jpg" alt="">
+                    <figcaption>كراسي الحلاقة</figcaption>
+                </figure>
+                <figure class="card pl ph-box">
+                    <img src="images/salon-img6.jpg" alt="">
+                    <figcaption>منطقة الانتظار</figcaption>
+                </figure>
+                <figure class="card pl wide ph-box">
+                    <img src="images/salon-img7.jpg" alt="">
+                    <figcaption>قسم الأطفال</figcaption>
+                </figure>
+                <figure class="card pl ph-box">
+                    <video src="images/customer3.mp4" muted playsinline></video>
+                    <figcaption>قسم العناية</figcaption>
+                </figure>
+                <figure class="card pl ph-box">
+                    <img src="images/salon-img12.jpg" alt="">
+                    <figcaption>الواجهة</figcaption>
+                </figure>
+                <!-- انسخ <figure> كامل لإضافة صور أكتر -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= الأدوات ================= -->
+    <section id="tools" class="alt">
+        <div class="wrap rv">
+            <h2 class="title">أدواتنا</h2>
+            <p class="sub">معدات احترافية لنتيجة مثالية</p>
+            <div class="grid wide">
+                <div class="card tool">
+                    <div class="vwrap ph-box">
+                        <!-- ✏️ [TOOL_VIDEO_1] -->
+                        <img src="images/tools1.jpg" class="tool1">
+                        <!-- <div class="ctrl"><button class="pp" aria-label="تشغيل">▶</button><button class="mt"
+                                aria-label="صوت">🔇</button></div> -->
+                    </div>
+                    <div class="info">
+                        <h3>ماكينات VGR الاحترافية</h3>
+                        <p>دقة عالية في التدريج وتحديد الذقن.</p>
+                    </div>
+                </div>
+                <div class="card tool">
+                    <div class="vwrap ph-box">
+                        <!-- ✏️ [TOOL_VIDEO_2] -->
+                        <img src="images/tools2.jpg" class="tool2">
+                        <!-- <div class="ctrl"><button class="pp" aria-label="تشغيل">▶</button><button class="mt"
+                                aria-label="صوت">🔇</button></div> -->
+                    </div>
+                    <div class="info">
+                        <h3>ماكينة التنعيم والتدريج</h3>
+                        <p>تشطيب ناعم وتعقيم بأعلى المعايير</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= الحجز ================= -->
+    <section id="booking">
+        <div class="wrap rv">
+            <h2 class="title">احجز موعدك</h2>
+            <p class="sub">املأ البيانات وهيتفتح واتساب برسالة جاهزة</p>
+            <!-- ✏️ [WHATSAPP_NUMBER] نفس الرقم (بدون + وبالصيغة الدولية) -->
+            <form id="bf" data-whatsapp="201060300013">
+                <div><label>الاسم</label><input name="name" required></div>
+                <div><label>رقم الهاتف</label><input name="phone" type="tel" required></div>
+                <div><label>القسم</label>
+                    <select name="cat">
+                        <option>رجالي</option>
+                        <option>أطفال</option>
+                    </select>
+                </div>
+                <div><label>الحلاق المفضل</label><select name="barber" id="barberSel"></select></div>
+                <div class="full"><label>الموعد المفضل</label><input name="when" type="datetime-local" required></div>
+                <button class="btn gold full" type="submit">إرسال الحجز عبر واتساب</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= الدفع ================= -->
+    <section id="pay" class="alt">
+        <div class="wrap rv">
+            <h2 class="title">الدفع</h2>
+            <p class="sub">اختر وسيلة الدفع الأنسب لك</p>
+            <div class="grid wide">
+
+                <div class="card pay">
+                    <h3>InstaPay</h3>
+
+                    <!-- ✏️ يوزر إنستا باي -->
+                    <div class="ip-user">
+                        <span id="ipUser">medoovip@instapay</span>
+                        <button class="btn" id="ipCopy" type="button">نسخ اليوزر</button>
+                    </div>
+
+                    <!-- ✏️ [INSTAPAY_LINK] رابط الدفع المباشر -->
+                    <a class="btn gold" href="https://ipn.eg/S/medoovip/instapay/2kBusY" target="_blank"
+                        rel="noopener">ادفع
+                        عبر إنستا باي</a>
+
+                    <!-- بوكس إظهار الـ QR -->
+                    <button class="qr-toggle" id="qrToggle" type="button" aria-expanded="false"
+                        aria-controls="qrReveal">
+                        <span id="qrToggleText">اضغط لعرض الـ QR Code</span>
+                        <i class="arrow"><i class="fa-solid fa-arrow-down"></i></i>
+                    </button>
+
+                    <div class="qr-reveal" id="qrReveal">
+                        <div>
+                            <!-- ✏️ [INSTAPAY_QR_IMAGE] -->
+                            <div class="qr ph-box"><img src="images/qr-code-instapay.jpg" alt="InstaPay QR"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card pay">
+                    <h3>المحفظة الإلكترونية</h3>
+                    <p>فودافون كاش / محفظة إلكترونية</p>
+                    <!-- ✏️ [WALLET_NUMBER] -->
+                    <div class="num" id="walNum">01055553952</div>
+                    <div class="row">
+                        <button class="btn" id="copyBtn">نسخ الرقم</button>
+                        <!-- ✏️ كود التحويل: *9*7*رقمك%23   (%23 معناها #) -->
+                        <a class="btn gold" href="tel:*9*7*01055553952%23">ادفع من الموبايل</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= التواصل ================= -->
+    <section id="contact">
+        <div class="wrap rv">
+            <h2 class="title">تواصل معنا</h2>
+            <p class="sub">يسعدنا استقبالك</p>
+            <div class="contact">
+                <ul class="info-list">
+                    <!-- ✏️ [ADDRESS] -->
+                    <li><b>العنوان:</b> حدائق أكتوبر مول تون الدور الأول أمام كمبوند حورس المخابرات إدارة محمد علي
+                        الشكاوي والمقترحات</li>
+                    <!-- ✏️ [PHONE_NUMBERS] -->
+                    <li><b>الهاتف:</b>
+                        <a href="tel:201060300013" dir="ltr">01060300013</a>
+                    </li>
+                    <!-- ✏️ [WORKING_HOURS] -->
+                    <li><b>مواعيد العمل:</b> يوميًا من 12:30 بعد الظهر حتى 2:00 صباحًا</li>
+                    <!-- ✏️ [GOOGLE_MAPS_LINK] -->
+                    <li><a class="btn" href="https://maps.app.goo.gl/kKPLpgQZm6W7X1WP6" target="_blank"
+                            rel="noopener">افتح
+                            الموقع على خرائط جوجل</a></li>
+                </ul>
+                <div class="map">
+                    <!-- ✏️ من جوجل ماب: Share ← Embed a map ← انسخ قيمة src بس -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d221245.2779059139!2d30.809306107531036!3d29.951902007795347!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145857000799dd67%3A0x604e3f5dd121596b!2sSalon%20EM%20Mohamed%20Ali!5e0!3m2!1sen!2seg!4v1797474849025!5m2!1sen!2seg"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= الفوتر ================= -->
+    <footer>
+        <div class="social">
+            <!-- ✏️ [FACEBOOK_LINK] -->
+            <a href="https://www.facebook.com/share/1G4D2qsQRW/" target="_blank" rel="noopener"><i
+                    class="fa-brands fa-facebook-f"></i></a>
+            <!-- ✏️ [WHATSAPP_NUMBER] -->
+            <a href="https://wa.me/201060300013" target="_blank" rel="noopener"><i
+                    class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        © 2026 EM Beauty Center & Salon — جميع الحقوق محفوظة
+    </footer>
+
+    <script src="JS/main.js" defer></script>
+</body>
+
+</html>
