@@ -45,14 +45,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
 /* ---------- صور المكان: فتح في الـ Lightbox ---------- */
 $('#placeGrid').onclick = e => {
-  const card = e.target.closest('.pl');
-  if (!card) return;
-  const m = card.querySelector('img,video');
-  if (!m || m.style.display === 'none') return;
-  lbIn.innerHTML = m.tagName === 'VIDEO'
-    ? `<video src="${m.getAttribute('src')}" controls autoplay playsinline></video>`
-    : `<img src="${m.getAttribute('src')}" alt="">`;
-  lb.classList.add('on');
+    const card = e.target.closest('.pl');
+    if (!card) return;
+    const m = card.querySelector('img,video');
+    if (!m || m.style.display === 'none') return;
+    lbIn.innerHTML = m.tagName === 'VIDEO'
+        ? `<video src="${m.getAttribute('src')}" controls autoplay playsinline></video>`
+        : `<img src="${m.getAttribute('src')}" alt="">`;
+    lb.classList.add('on');
 };
 
 /* ---------- أدوات: تحكم الفيديو ---------- */
@@ -229,11 +229,37 @@ $('#qrToggle').onclick = () => {
     $('#qrToggleText').textContent = open ? 'إخفاء الـ QR Code' : 'اضغط لعرض الـ QR Code';
 };
 
-/* ---------- ظهور الأقسام مع السكرول ---------- */
+/* ---------- أنيميشن الصفحة: العناصر تظهر وتختفي من تحت لفوق ---------- */
+// شيل الأنيميشن القديم من الأقسام الكبيرة (هنطبقه على العناصر اللي جواها)
+$$('.rv').forEach(el => el.classList.remove('rv'));
+
+const animTargets = [
+    '.title', '.sub', '.tabs',
+    '.hero>*:not(br)',
+    '.card',            // خدمات، معرض، فريق، أدوات، دفع
+    '.pl',              // صور المكان
+    'form>*',           // خانات الحجز
+    '.info-list li', '.map',
+    'footer'
+].join(',');
+
+const animItems = $$(animTargets);
+const groupCount = new Map();
+
+animItems.forEach(el => {
+    el.classList.add('rv');
+    // تأخير تدريجي حسب ترتيب العنصر وسط إخوته (بحد أقصى 0.6 ثانية)
+    const n = groupCount.get(el.parentElement) || 0;
+    groupCount.set(el.parentElement, n + 1);
+    el.style.setProperty('--d', Math.min(n, 6) * 0.1 + 's');
+});
+
 const io = new IntersectionObserver(entries => entries.forEach(x => {
-    if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); }
-}), { threshold: .12 });
-$$('.rv').forEach(el => io.observe(el));
+    // يظهر لما يدخل الشاشة، ويختفي لما يخرج منها (عشان يتكرر)
+    x.target.classList.toggle('in', x.isIntersecting);
+}), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+
+animItems.forEach(el => io.observe(el));
 
 /* ---------- الصوت: مرة واحدة فقط في الجلسة ---------- */
 const audio = $('#bg'), snd = $('#snd');
@@ -262,3 +288,18 @@ snd.onclick = e => {
     audio.paused ? startAudio() : audio.pause();
 };
 refreshIcon();
+
+/* ---------- Hero: باراالاكس خفيف مع السكرول ---------- */
+const heroSec = $('#home'), heroBg = $('.hero-bg');
+if (heroSec && heroBg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const parallax = () => {
+        const y = Math.min(scrollY, heroSec.offsetHeight);
+        heroBg.style.transform = `translate3d(0,${y * 0.3}px,0)`;
+        ticking = false;
+    };
+    addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(parallax); ticking = true; }
+    }, { passive: true });
+    parallax();
+}
