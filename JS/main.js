@@ -229,16 +229,15 @@ $('#qrToggle').onclick = () => {
     $('#qrToggleText').textContent = open ? 'إخفاء الـ QR Code' : 'اضغط لعرض الـ QR Code';
 };
 
-/* ---------- أنيميشن الصفحة: العناصر تظهر وتختفي من تحت لفوق ---------- */
-// شيل الأنيميشن القديم من الأقسام الكبيرة (هنطبقه على العناصر اللي جواها)
+/* ---------- أنيميشن الصفحة: كل Refresh يبدأ من الأول، وكل عنصر يتحرك مرة واحدة ---------- */
 $$('.rv').forEach(el => el.classList.remove('rv'));
 
 const animTargets = [
     '.title', '.sub', '.tabs',
     '.hero>*:not(br)',
-    '.card',            // خدمات، معرض، فريق، أدوات، دفع
-    '.pl',              // صور المكان
-    'form>*',           // خانات الحجز
+    '.card',
+    '.pl',
+    'form>*',
     '.info-list li', '.map',
     'footer'
 ].join(',');
@@ -246,20 +245,19 @@ const animTargets = [
 const animItems = $$(animTargets);
 const groupCount = new Map();
 
+const io = new IntersectionObserver(entries => entries.forEach(x => {
+    if (!x.isIntersecting) return;
+    x.target.classList.add('in');   // يتحرك
+    io.unobserve(x.target);         // وبعدها نوقف المراقبة: مش هيتكرر ولا يتقل على الموقع
+}), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+
 animItems.forEach(el => {
     el.classList.add('rv');
-    // تأخير تدريجي حسب ترتيب العنصر وسط إخوته (بحد أقصى 0.6 ثانية)
     const n = groupCount.get(el.parentElement) || 0;
     groupCount.set(el.parentElement, n + 1);
     el.style.setProperty('--d', Math.min(n, 6) * 0.1 + 's');
+    io.observe(el);
 });
-
-const io = new IntersectionObserver(entries => entries.forEach(x => {
-    // يظهر لما يدخل الشاشة، ويختفي لما يخرج منها (عشان يتكرر)
-    x.target.classList.toggle('in', x.isIntersecting);
-}), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-
-animItems.forEach(el => io.observe(el));
 
 /* ---------- الصوت: مرة واحدة فقط في الجلسة ---------- */
 const audio = $('#bg'), snd = $('#snd');
