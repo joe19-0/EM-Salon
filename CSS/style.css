@@ -137,7 +137,7 @@ h2.title::after {
 .btn.gold {
     background: linear-gradient(135deg, var(--gold), var(--gold2));
     color: #1C1E21;
-    border-color: transparent
+    border-color: transparent;
 }
 
 .btn::after {
@@ -966,7 +966,7 @@ footer {
 }
 
 /* mobile */
-@media(max-width:860px) {
+@media(max-width:930px) {
     .burger {
         display: block
     }
@@ -1071,4 +1071,63 @@ footer {
     .hero-bg::after {
         animation: none
     }
+}
+
+/* خطوات التحويل عبر المحفظة */
+.wallet-steps {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(192, 196, 200, .15);
+    text-align: right
+}
+
+.wallet-steps h4 {
+    color: var(--gold);
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 14px
+}
+
+.wallet-steps ol {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    counter-reset: none
+}
+
+.wallet-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px
+}
+
+.wallet-steps .n {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font: 700 .85rem 'Playfair Display', serif;
+    background: rgba(197, 168, 128, .08)
+}
+
+.wallet-steps p {
+    margin: 0;
+    color: var(--silver);
+    font-size: .92rem;
+    line-height: 1.7
+}
+
+.wallet-steps b {
+    color: var(--silver2);
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px
+}
+
+#copyBtn {
+    width: 100%
 }

@@ -15,7 +15,7 @@
     <meta property="og:locale" content="ar_EG">
     <meta property="og:image" content="images/icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="images/icon.png">
-    <link rel="apple-touch-icon" href="images/icon.png">
+    <link rel="apple-touch-icon" href="images/logo.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -36,7 +36,8 @@
     <nav aria-label="التنقل الرئيسي">
         <!-- ✏️ لو عندك لوجو صورة: امسح اللي جوه <a> وحط <img src="images/logo.png" alt="EM"> -->
         <a href="#home" class="logo"><b>EM</b><small>BEAUTY CENTER &amp; SALON</small></a>
-        <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu">☰</button>
+        <button class="burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false"
+            aria-controls="menu">☰</button>
         <ul id="menu">
             <li><a href="#home">الرئيسية</a></li>
             <li><a href="#services">الخدمات</a></li>
@@ -140,18 +141,22 @@
                 <div class="card gal ph-box" data-cat="men"><span class="tag">رجال</span><img src="images/customer5.jpg"
                         alt="تحديد ذقن وقصة عصرية" loading="lazy" decoding="async"></div>
                 <div class="card gal ph-box" data-cat="kids"><span class="tag">أطفال</span><img
-                        src="images/customer-kid4.jpg" alt="قصة أطفال مرتبة في الصالون" loading="lazy" decoding="async"></div>
-                <div class="card gal ph-box is-video" data-cat="men"><span class="tag">رجال</span><span class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span><video
+                        src="images/customer-kid4.jpg" alt="قصة أطفال مرتبة في الصالون" loading="lazy" decoding="async">
+                </div>
+                <div class="card gal ph-box is-video" data-cat="men"><span class="tag">رجال</span><span
+                        class="play-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span><video
                         src="images/customer3.mp4" muted playsinline preload="metadata"></video></div>
                 <div class="card gal ph-box" data-cat="kids"><span class="tag">أطفال</span><img
-                        src="images/customer-kid2.jpg" alt="قصة وتصفيف أطفال للمناسبات" loading="lazy" decoding="async"></div>
+                        src="images/customer-kid2.jpg" alt="قصة وتصفيف أطفال للمناسبات" loading="lazy" decoding="async">
+                </div>
                 <!-- انسخ سطر وكرره لإضافة صور أكتر -->
             </div>
         </div>
     </section>
 
     <!-- نافذة عرض الصور (Lightbox) -->
-    <div id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة أو الفيديو"><button type="button" aria-label="إغلاق">×</button>
+    <div id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة أو الفيديو"><button type="button"
+            aria-label="إغلاق">×</button>
         <div id="lbIn"></div>
     </div>
 
@@ -163,15 +168,18 @@
             <div class="grid">
                 <!-- ✏️ [TEAM_PHOTOS] الاسم والتخصص والصورة. أسماء الحلاقين بتظهر تلقائيًا في فورم الحجز -->
                 <div class="card team" data-barber="false">
-                    <div class="avatar ph-box"><img src="images/manager1.jpg" alt="محمد - مدير الصالون والإشراف العام" loading="lazy" decoding="async"></div>
+                    <div class="avatar ph-box"><img src="images/manager1.jpg" alt="محمد - مدير الصالون والإشراف العام"
+                            loading="lazy" decoding="async"></div>
                     <h3>مـحـمـد</h3><span class="role">مـديـر الـصـالـون والإشـراف الـعـام</span>
                 </div>
                 <div class="card team">
-                    <div class="avatar ph-box"><img src="images/barber1.jpg" alt="بكار - متخصص قصات رجالي" loading="lazy" decoding="async"></div>
+                    <div class="avatar ph-box"><img src="images/barber1.jpg" alt="بكار - متخصص قصات رجالي"
+                            loading="lazy" decoding="async"></div>
                     <h3>بـكَّــــــــــار</h3><span class="role">مـتـخـصـص قـصَّـات رجـالـي</span>
                 </div>
                 <div class="card team">
-                    <div class="avatar ph-box"><img src="images/barber2.jpg" alt="مصطفى - مصفف شعر محترف" loading="lazy" decoding="async"></div>
+                    <div class="avatar ph-box"><img src="images/barber2.jpg" alt="مصطفى - مصفف شعر محترف" loading="lazy"
+                            decoding="async"></div>
                     <h3>مـصـطـفـى</h3><span class="role">مـصـفـف شـعـر مـحـتـرف</span>
                 </div>
             </div>
@@ -208,7 +216,8 @@
                     <figcaption>قسم العناية</figcaption>
                 </figure>
                 <figure class="card pl wide ph-box">
-                    <img src="images/salon-img12.jpg" alt="واجهة EM Beauty Center &amp; Salon" loading="lazy" decoding="async">
+                    <img src="images/salon-img12.jpg" alt="واجهة EM Beauty Center &amp; Salon" loading="lazy"
+                        decoding="async">
                     <figcaption>الواجهة</figcaption>
                 </figure>
                 <!-- انسخ <figure> كامل لإضافة صور أكتر -->
@@ -225,7 +234,8 @@
                 <div class="card tool">
                     <div class="vwrap ph-box">
                         <!-- ✏️ [TOOL_VIDEO_1] -->
-                        <img src="images/tools1.jpg" class="tool1" alt="ماكينات VGR الاحترافية للتدريج وتحديد الذقن" loading="lazy" decoding="async">
+                        <img src="images/tools1.jpg" class="tool1" alt="ماكينات VGR الاحترافية للتدريج وتحديد الذقن"
+                            loading="lazy" decoding="async">
                     </div>
                     <div class="info">
                         <h3>ماكينات VGR الاحترافية</h3>
@@ -235,7 +245,8 @@
                 <div class="card tool">
                     <div class="vwrap ph-box">
                         <!-- ✏️ [TOOL_VIDEO_2] -->
-                        <img src="images/tools2.jpg" class="tool2" alt="ماكينة التنعيم والتدريج بتعقيم عالي" loading="lazy" decoding="async">
+                        <img src="images/tools2.jpg" class="tool2" alt="ماكينة التنعيم والتدريج بتعقيم عالي"
+                            loading="lazy" decoding="async">
                     </div>
                     <div class="info">
                         <h3>ماكينة التنعيم والتدريج</h3>
@@ -254,7 +265,8 @@
             <!-- ✏️ [WHATSAPP_NUMBER] نفس الرقم (بدون + وبالصيغة الدولية) -->
             <form id="bf" data-whatsapp="201060300013">
                 <div><label for="bfName">الاسم</label><input id="bfName" name="name" autocomplete="name" required></div>
-                <div><label for="bfPhone">رقم الهاتف</label><input id="bfPhone" name="phone" type="tel" autocomplete="tel" required></div>
+                <div><label for="bfPhone">رقم الهاتف</label><input id="bfPhone" name="phone" type="tel"
+                        autocomplete="tel" required></div>
                 <div><label for="bfCat">القسم</label>
                     <select id="bfCat" name="cat">
                         <option>رجالي</option>
@@ -262,7 +274,8 @@
                     </select>
                 </div>
                 <div><label for="barberSel">الحلاق المفضل</label><select name="barber" id="barberSel"></select></div>
-                <div class="full"><label for="bfWhen">الموعد المفضل</label><input id="bfWhen" name="when" type="datetime-local" required></div>
+                <div class="full"><label for="bfWhen">الموعد المفضل</label><input id="bfWhen" name="when"
+                        type="datetime-local" required></div>
                 <button class="btn gold full" type="submit">إرسال الحجز عبر واتساب</button>
             </form>
         </div>
@@ -299,8 +312,29 @@
                     <div class="qr-reveal" id="qrReveal">
                         <div>
                             <!-- ✏️ [INSTAPAY_QR_IMAGE] -->
-                            <div class="qr ph-box"><img src="images/qr-code-instapay.jpg" alt="رمز QR للدفع عبر إنستا باي" loading="lazy" decoding="async"></div>
+                            <div class="qr ph-box"><img src="images/qr-code-instapay.jpg"
+                                    alt="رمز QR للدفع عبر إنستا باي" loading="lazy" decoding="async"></div>
                         </div>
+                    </div>
+                    <!-- خطوات التحويل عبر إنستا باي -->
+                    <div class="wallet-steps">
+                        <h4>خطوات التحويل عبر إنستا باي</h4>
+                        <ol>
+                            <li><span class="n">1</span>
+                                <p>افتح تطبيق إنستا باي أو تطبيق البنك الخاص بك، أو اضغط على زر «ادفع عبر إنستا باي».
+                                </p>
+                            </li>
+                            <li><span class="n">2</span>
+                                <p>اختر تحويل أموال، ثم أدخل اليوزر <b dir="ltr">medoovip@instapay</b> أو امسح الـ QR
+                                    Code.</p>
+                            </li>
+                            <li><span class="n">3</span>
+                                <p>اكتب المبلغ المطلوب وأكّد العملية بالرقم السري الخاص بك.</p>
+                            </li>
+                            <li><span class="n">4</span>
+                                <p>احتفظ بلقطة شاشة (Screenshot) لتأكيد التحويل وأرسلها لتأكيد الحجز.</p>
+                            </li>
+                        </ol>
                     </div>
                 </div>
 
@@ -311,8 +345,24 @@
                     <div class="num" id="walNum">01055553952</div>
                     <div class="row">
                         <button class="btn" id="copyBtn" type="button">نسخ الرقم</button>
-                        <!-- ✏️ كود التحويل: *9*7*رقمك%23   (%23 معناها #) -->
-                        <a class="btn gold" href="tel:*9*7*01055553952%23">ادفع من الموبايل</a>
+                    </div>
+                    <!-- خطوات التحويل عبر المحفظة -->
+                    <div class="wallet-steps">
+                        <h4>خطوات التحويل عبر المحفظة</h4>
+                        <ol>
+                            <li><span class="n">1</span>
+                                <p>افتح تطبيق المحفظة الإلكترونية على الهاتف أو اطلب كود التحويل الخاص بالمحفظة.</p>
+                            </li>
+                            <li><span class="n">2</span>
+                                <p>اختر تحويل أموال وأدخل رقم المحفظة <b dir="ltr">01055553952</b>.</p>
+                            </li>
+                            <li><span class="n">3</span>
+                                <p>اكتب المبلغ المطلوب وأكّد العملية بالرقم السري الخاص بالمحفظة.</p>
+                            </li>
+                            <li><span class="n">4</span>
+                                <p>احتفظ بلقطة شاشة (Screenshot) لتأكيد التحويل وأرسلها لتأكيد الحجز.</p>
+                            </li>
+                        </ol>
                     </div>
                 </div>
 
@@ -342,8 +392,7 @@
                 </ul>
                 <div class="map">
                     <!-- ✏️ من جوجل ماب: Share ← Embed a map ← انسخ قيمة src بس -->
-                    <iframe
-                        title="موقع EM Beauty Center &amp; Salon على خرائط جوجل"
+                    <iframe title="موقع EM Beauty Center &amp; Salon على خرائط جوجل"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d221245.2779059139!2d30.809306107531036!3d29.951902007795347!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145857000799dd67%3A0x604e3f5dd121596b!2sSalon%20EM%20Mohamed%20Ali!5e0!3m2!1sen!2seg!4v1797474849025!5m2!1sen!2seg"
                         width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -356,8 +405,8 @@
     <footer>
         <div class="social">
             <!-- ✏️ [FACEBOOK_LINK] -->
-            <a href="https://www.facebook.com/share/1G4D2qsQRW/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><i
-                    class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.facebook.com/share/1G4D2qsQRW/" target="_blank" rel="noopener noreferrer"
+                aria-label="فيسبوك"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
             <!-- ✏️ [WHATSAPP_NUMBER] -->
             <a href="https://wa.me/201060300013" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i
                     class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
