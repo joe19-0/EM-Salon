@@ -1492,3 +1492,47 @@ section#highlights .card {
         text-align: center
     }
 }
+
+/* ملاحظة آخر قسم الفريق */
+.team-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    max-width: 640px;
+    margin: 40px auto 0;
+    padding: 14px 22px;
+    border-top: 1px solid rgba(197, 168, 128, .3);
+    border-bottom: 1px solid rgba(197, 168, 128, .3);
+    color: var(--silver2);
+    font-weight: 600
+}
+
+.tn-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px
+}
+
+.tn-item svg {
+    color: var(--gold);
+    flex: 0 0 auto
+}
+
+.tn-sep {
+    width: 1px;
+    height: 22px;
+    background: rgba(197, 168, 128, .4)
+}
+
+@media(max-width:860px) {
+    .tn-sep {
+        display: none
+    }
+
+    .team-note {
+        flex-direction: column;
+        gap: 10px
+    }
+}
