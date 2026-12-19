@@ -497,6 +497,15 @@ section.alt .card {
     transition: transform var(--t) var(--ease), background var(--t) var(--ease)
 }
 
+.play-badge svg,
+.qr-toggle .arrow svg,
+.social a svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    display: block
+}
+
 .is-video:hover .play-badge {
     transform: translate(-50%, -50%) scale(1.1);
     background: rgba(28, 30, 33, .92)
