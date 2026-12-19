@@ -64,6 +64,30 @@ $('#placeGrid').onclick = e => openLightbox(e.target.closest('.pl'));
 lb.onclick = e => { if (e.target === lb || e.target === lbClose) closeLb(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
+/* ---------- العروض: فتح الصورة في الـ Lightbox ---------- */
+$('#offersCard').onclick = () => {
+    const m = $('#offersCard img');
+    if (!m || m.style.display === 'none') return;
+    lbIn.innerHTML = `<img src="${m.getAttribute('src')}" alt="">`;
+    lb.classList.add('on');
+};
+
+/* ---------- مميزات EM: التبويبات + فتح الصور في الـ Lightbox ---------- */
+$$('[data-hl]').forEach(btn => btn.onclick = () => {
+    $$('[data-hl]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    $$('#highlights .panel').forEach(p => p.hidden = p.id !== btn.dataset.hl);
+});
+
+$('#highlights').addEventListener('click', e => {
+    const card = e.target.closest('.hl');
+    if (!card) return;
+    const m = card.querySelector('img');
+    if (!m || m.style.display === 'none') return;
+    lbIn.innerHTML = `<img src="${m.getAttribute('src')}" alt="">`;
+    lb.classList.add('on');
+});
+
 /* ---------- أدوات: تحكم الفيديو ---------- */
 $$('.tool').forEach(card => {
     const v = card.querySelector('video');
@@ -244,6 +268,7 @@ const animTargets = [
     '.pl',
     'form>*',
     '.info-list li', '.map',
+    '.svc-note', '.offers-title', '.offers-sub',
     'footer'
 ].join(',');
 

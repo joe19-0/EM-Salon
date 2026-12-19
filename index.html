@@ -45,6 +45,7 @@
             <li><a href="#team">الفريق</a></li>
             <li><a href="#place">المكان</a></li>
             <li><a href="#tools">الأدوات</a></li>
+            <li><a href="#highlights">مميزاتنا</a></li>
             <li><a href="#pay">الدفع</a></li>
             <li><a href="#contact">تواصل معنا</a></li>
             <li class="mob-book"><a href="#booking">احجز الآن</a></li>
@@ -56,7 +57,7 @@
     <section id="home">
         <div class="hero-bg" aria-hidden="true">
             <!-- ✏️ [SALON_HERO_MEDIA] اختار صورة أو فيديو (واحد بس) -->
-            <img src="images/salon-img4.jpg" alt="" fetchpriority="high" decoding="async">
+            <img src="images/salon-img8.jpg" alt="" fetchpriority="high" decoding="async">
             <!-- <video src="images/intro.mp4" autoplay muted loop playsinline></video> -->
         </div>
         <div class="hero">
@@ -85,34 +86,108 @@
             </div>
 
             <!-- ✏️ غيّر الخدمات والأسعار زي ما تحب -->
+
+            <!-- ✏️ الأسعار: القديم في <del> والجديد في .price، ونسبة الخصم في .disc. الخدمة من غير خصم: شيل <del> و .disc -->
             <div class="grid panel" id="svc-men">
-                <div class="card">
-                    <h3>قصّة شعر</h3>
-                    <p>قصّات عصرية وكلاسيكية بحسب شكل الوجه</p><span class="price">100 ج</span>
+
+                <div class="card svc">
+                    <span class="disc">خصم 20%</span>
+                    <h3>حلاقة شعر وذقن</h3>
+                    <p>قصّة عصرية مع تحديد وتهذيب الذقن بدقة، لإطلالة متكاملة في جلسة واحدة</p>
+                    <div class="prices"><del>340 ج</del><span class="price">270 ج</span></div>
                 </div>
-                <div class="card">
-                    <h3>تحديد الذقن</h3>
-                    <p>تهذيب وتحديد دقيق بالموس</p><span class="price">60 ج</span>
+
+                <div class="card svc">
+                    <span class="disc">خصم 15%</span>
+                    <h3>حلاقة شعر</h3>
+                    <p>قصّات كلاسيكية وعصرية بحسب شكل الوجه ونوع الشعر</p>
+                    <div class="prices"><del>200 ج</del><span class="price">170 ج</span></div>
                 </div>
-                <div class="card">
-                    <h3>عناية بالبشرة</h3>
-                    <p>تنظيف عميق وترطيب</p><span class="price">150 ج</span>
+
+                <div class="card svc">
+                    <span class="disc">خصم 15%</span>
+                    <h3>حلاقة ذقن</h3>
+                    <p>تحديد وتشذيب الذقن مع لمسة نهائية مرتبة</p>
+                    <div class="prices"><del>140 ج</del><span class="price">120 ج</span></div>
                 </div>
-                <div class="card">
-                    <h3>جروومنج كامل</h3>
-                    <p>قصّة + ذقن + عناية</p><span class="price">250 ج</span>
+
+                <div class="card svc">
+                    <span class="disc">خصم 30%</span>
+                    <h3>تنظيف البشرة</h3>
+                    <p>تنظيف عميق وإزالة الشوائب لبشرة نضرة ومرتاحة، باختيارين حسب احتياجك</p>
+                    <div class="opts">
+                        <div class="opt"><span>عادي</span><del>350 ج</del><b class="price">250 ج</b></div>
+                        <div class="opt"><span>بجهاز الهيدرا</span><del>550 ج</del><b class="price">350 ج</b></div>
+                    </div>
                 </div>
+
+                <div class="card svc">
+                    <span class="disc">خصم 20%</span>
+                    <h3>استشوار</h3>
+                    <p>تصفيف وتشكيل الشعر بالاستشوار لشكل منتظم يدوم</p>
+                    <div class="prices"><del>190 ج</del><span class="price">150 ج</span></div>
+                </div>
+
+                <div class="card svc">
+                    <span class="disc">خصم 25%</span>
+                    <h3>صبغة سلفر للشباب</h3>
+                    <p>درجة سلفر عصرية بخامات عالية الجودة وتنفيذ احترافي</p>
+                    <div class="prices"><del>730 ج</del><span class="price">550 ج</span></div>
+                </div>
+
+                <div class="card svc">
+                    <span class="disc">خصم 20%</span>
+                    <h3>مساج قدم</h3>
+                    <p>جلسة تدليك مريحة تخفف التعب وتنعش القدمين</p>
+                    <div class="prices"><del>120 ج</del><span class="price">100 ج</span></div>
+                </div>
+
+                <div class="card svc">
+                    <span class="disc">خصم 20%</span>
+                    <h3>حنة</h3>
+                    <p>نقوش حنة أنيقة بتصميمات مميزة على الشعر</p>
+                    <div class="prices"><del>250 ج</del><span class="price">200 ج</span></div>
+                </div>
+
+                <div class="card svc">
+                    <span class="disc">خصم 30%</span>
+                    <h3>صبغة جميع الألوان</h3>
+                    <p>كل الألوان والدرجات بخامات عالية الجودة تحافظ على صحة الشعر</p>
+                    <div class="prices"><del>350 ج</del><span class="price">250 ج</span></div>
+                </div>
+
+                <div class="card svc">
+                    <span class="disc">خصم 30%</span>
+                    <h3>حمام زيت للشعر</h3>
+                    <p>علاج بالزيوت الطبيعية يغذي الشعر ويمنحه لمعانًا وليونة</p>
+                    <div class="prices"><del>280 ج</del><span class="price">200 ج</span></div>
+                </div>
+
             </div>
 
             <div class="grid panel" id="svc-kids" hidden>
-                <div class="card">
-                    <h3>قصّة أطفال</h3>
-                    <p>قصّات أنيقة في أجواء مرحة</p><span class="price">80 ج</span>
+
+                <div class="card svc">
+                    <span class="disc">خصم 25%</span>
+                    <h3>حلاقة الأطفال</h3>
+                    <p>قصّات أنيقة للأطفال في أجواء مرحة ومريحة بأيدٍ صبورة</p>
+                    <div class="prices"><del>200 ج</del><span class="price">150 ج</span></div>
                 </div>
-                <div class="card">
-                    <h3>قصّة + تصفيف</h3>
-                    <p>إطلالة كاملة للمناسبات</p><span class="price">110 ج</span>
-                </div>
+
+            </div>
+
+            <!-- ملاحظة تحت الخدمات -->
+            <p class="svc-note"><span>✦</span> يوجد منتجات لنمو الشعر <span>✦</span></p>
+
+            <!-- عروض وخصومات -->
+            <div class="offers">
+                <h3 class="offers-title">عروض وخصومات</h3>
+                <p class="offers-sub">عروض مميزة لفترة محدودة على جميع الخدمات</p>
+                <!-- ✏️ صورة العروض -->
+                <figure class="card offers-card ph-box" id="offersCard">
+                    <img src="images/offers1.jpg" alt="عروض وخصومات EM Salon">
+                    <figcaption>اضغط لتكبير الصورة</figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -168,19 +243,46 @@
             <div class="grid">
                 <!-- ✏️ [TEAM_PHOTOS] الاسم والتخصص والصورة. أسماء الحلاقين بتظهر تلقائيًا في فورم الحجز -->
                 <div class="card team" data-barber="false">
-                    <div class="avatar ph-box"><img src="images/manager1.jpg" alt="محمد - مدير الصالون والإشراف العام"
-                            loading="lazy" decoding="async"></div>
-                    <h3>مـحـمـد</h3><span class="role">مـديـر الـصـالـون والإشـراف الـعـام</span>
-                </div>
-                <div class="card team">
-                    <div class="avatar ph-box"><img src="images/barber1.jpg" alt="بكار - متخصص قصات رجالي"
-                            loading="lazy" decoding="async"></div>
-                    <h3>بـكَّــــــــــار</h3><span class="role">مـتـخـصـص قـصَّـات رجـالـي</span>
-                </div>
-                <div class="card team">
-                    <div class="avatar ph-box"><img src="images/barber2.jpg" alt="مصطفى - مصفف شعر محترف" loading="lazy"
+                    <div class="avatar ph-box"><img src="images/manager1.jpg" alt="محمد - مدير الصالون " loading="lazy"
                             decoding="async"></div>
-                    <h3>مـصـطـفـى</h3><span class="role">مـصـفـف شـعـر مـحـتـرف</span>
+                    <h3>مـحـمـد</h3><span class="role">مـديـر وصـاحـب الـصـالـون </span>
+                    <span class="badge-role owner">الإدارة</span>
+                </div>
+                <div class="card team" data-barber="false">
+                    <div class="avatar ph-box"><img src="images/manager2.jpg" alt="وسام - المشرف العام" loading="lazy"
+                            decoding="async"></div>
+                    <h3>وســـام</h3><span class="role">المـشـرف الـعـام</span>
+                    <span class="badge-role owner">الإدارة</span>
+                </div>
+                <div class="card team">
+                    <div class="avatar ph-box"><img src="images/barber1.jpg" alt="بكار -  مصفف شعر واستشوار"
+                            loading="lazy" decoding="async"></div>
+                    <h3>بـكَّــــــــــار</h3><span class="role"> مــصـفـف شـعـر واسـتـشـوار</span>
+                    <span class="badge-role barber">حلاق</span>
+                </div>
+                <div class="card team">
+                    <div class="avatar ph-box"><img src="images/barber2.jpg" alt="مصطفى -  مصفف شعر واستشوار"
+                            loading="lazy" decoding="async"></div>
+                    <h3>مـصـطـفـى</h3><span class="role">مــصـفـف شـعـر واسـتـشـوار</span>
+                    <span class="badge-role barber">حلاق</span>
+                </div>
+                <div class="card team">
+                    <div class="avatar ph-box"><img src="images/barber3.jpg" alt="ياسر -  مصفف شعر واستشوار"
+                            loading="lazy" decoding="async"></div>
+                    <h3>يـاســـر</h3><span class="role">مــصـفـف شـعـر واسـتـشـوار</span>
+                    <span class="badge-role barber">حلاق</span>
+                </div>
+                <div class="card team">
+                    <div class="avatar ph-box"><img src="images/barber4.jpg" alt="هاني -  مصفف شعر واستشوار"
+                            loading="lazy" decoding="async"></div>
+                    <h3>هـــانـي</h3><span class="role">مــصـفـف شـعـر واسـتـشـوار</span>
+                    <span class="badge-role barber">حلاق</span>
+                </div>
+                <div class="card team">
+                    <div class="avatar ph-box"><img src="" alt="ميدو -  مصفف شعر واستشوار" loading="lazy"
+                            decoding="async"></div>
+                    <h3>مـــيدو</h3><span class="role">مــصـفـف شـعـر واسـتـشـوار</span>
+                    <span class="badge-role barber">حلاق</span>
                 </div>
             </div>
         </div>
@@ -199,7 +301,7 @@
                     <figcaption>الاستقبال</figcaption>
                 </figure>
                 <figure class="card pl ph-box">
-                    <img src="images/salon-img1.jpg" alt="كراسي الحلاقة المجهزة" loading="lazy" decoding="async">
+                    <img src="images/salon-img9.jpg" alt="كراسي الحلاقة المجهزة" loading="lazy" decoding="async">
                     <figcaption>كراسي الحلاقة</figcaption>
                 </figure>
                 <figure class="card pl ph-box">
@@ -250,9 +352,55 @@
                     </div>
                     <div class="info">
                         <h3>ماكينة التنعيم والتدريج</h3>
-                        <p>تشطيب ناعم وتعقيم بأعلى المعايير</p>
+                        <p>تدريج ناعم وتعقيم بأعلى المعايير</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= مميزات EM ================= -->
+    <section id="highlights">
+        <div class="wrap rv">
+            <h2 class="title">مميزات EM</h2>
+            <p class="sub">كل اللي يخلّيك تطمن وتجرّب</p>
+
+            <div class="tabs">
+                <button class="tab on" data-hl="hl-new">الجديد</button>
+                <button class="tab" data-hl="hl-safe">النظافة والسلامة</button>
+                <button class="tab" data-hl="hl-trust">ثقة عملائنا</button>
+            </div>
+
+            <!-- الجديد: المساج -->
+            <div class="hl-grid panel" id="hl-new">
+                <figure class="card hl ph-box">
+                    <img src="images/ad4.jpg" alt="جهاز مساج القدم الاحترافي">
+                    <figcaption>الجديد وصل: جهاز مساج القدم</figcaption>
+                </figure>
+                <figure class="card hl ph-box">
+                    <img src="images/ad2.jpg" alt="عرض مساج القدم والسمانة">
+                    <figcaption>عرض خاص: مساج القدم والسمانة</figcaption>
+                </figure>
+            </div>
+
+            <!-- النظافة والسلامة -->
+            <div class="hl-grid panel" id="hl-safe" hidden>
+                <figure class="card hl ph-box">
+                    <img src="images/ad3.jpg" alt="في EM سلامتك أولًا">
+                    <figcaption>سلامتك أولًا</figcaption>
+                </figure>
+                <figure class="card hl ph-box">
+                    <img src="images/ad1.jpg" alt="منتجات استعمال مرة واحدة">
+                    <figcaption>منتجاتنا تستعمل مرة واحدة فقط</figcaption>
+                </figure>
+            </div>
+
+            <!-- ثقة العملاء -->
+            <div class="hl-grid panel" id="hl-trust" hidden>
+                <figure class="card hl ph-box">
+                    <img src="images/ad5.jpg" alt="6500 عميل">
+                    <figcaption>6500 عميل وثقوا فينا</figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -410,6 +558,8 @@
             <!-- ✏️ [WHATSAPP_NUMBER] -->
             <a href="https://wa.me/201060300013" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i
                     class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+            <a href="http://tiktok.com/@em.salon68" target="_blank" rel="noopener noreferrer" aria-label="تيك توك"><i
+                    class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
         </div>
         © 2026 EM Beauty Center &amp; Salon — جميع الحقوق محفوظة
     </footer>

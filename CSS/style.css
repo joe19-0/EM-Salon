@@ -1131,3 +1131,273 @@ footer {
 #copyBtn {
     width: 100%
 }
+
+/* شارة الدور في كروت الفريق */
+.badge-role {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 2px 14px;
+    border-radius: 30px;
+    font: 600 .75rem 'Cairo', sans-serif;
+    letter-spacing: .5px;
+    line-height: 1.7
+}
+
+.team .role {
+    display: block
+}
+
+.badge-role.owner {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #1C1E21;
+    border: 1px solid transparent;
+    width: 100%;
+}
+
+.badge-role.barber {
+    background: transparent;
+    color: var(--silver);
+    border: 1px solid rgba(192, 196, 200, .4);
+    width: 100%;
+}
+
+/* قسم العروض داخل الخدمات */
+.offers {
+    margin-top: 60px;
+    padding-top: 44px;
+    border-top: 1px solid rgba(192, 196, 200, .15);
+    text-align: center
+}
+
+.offers-title {
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    color: var(--gold);
+    margin-bottom: 6px
+}
+
+.offers-sub {
+    color: var(--muted);
+    margin-bottom: 26px
+}
+
+.offers-card {
+    margin: 0 auto;
+    padding: 0;
+    max-width: 460px;
+    aspect-ratio: 2/3;
+    cursor: pointer;
+    border-color: rgba(197, 168, 128, .45);
+    box-shadow: 0 0 30px rgba(197, 168, 128, .12)
+}
+
+.offers-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s var(--ease)
+}
+
+.offers-card:hover img {
+    transform: scale(1.03)
+}
+
+.offers-card figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 3;
+    padding: 34px 16px 14px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--silver2);
+    background: linear-gradient(transparent, rgba(16, 17, 19, .9));
+    opacity: .9;
+    transition: var(--t) var(--ease)
+}
+
+.offers-card:hover figcaption {
+    color: var(--gold)
+}
+
+/* كروت الخدمات: الخصم والأسعار */
+.svc {
+    padding-top: 44px;
+    display: flex;
+    flex-direction: column
+}
+
+.svc p {
+    flex: 1
+}
+
+.disc {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #b3261e;
+    color: #fff;
+    font: 700 .78rem 'Cairo', sans-serif;
+    padding: 2px 12px;
+    border-radius: 30px;
+    box-shadow: 0 0 12px rgba(179, 38, 30, .35)
+}
+
+.prices {
+    display: flex;
+    align-items: baseline;
+    gap: 12px
+}
+
+.prices del,
+.opt del {
+    color: var(--muted);
+    font-size: .9rem;
+    text-decoration-color: #b3261e;
+    text-decoration-thickness: 1.5px
+}
+
+.prices .price {
+    font-size: 1.35rem
+}
+
+.opts {
+    display: grid;
+    gap: 8px
+}
+
+.opt {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid rgba(197, 168, 128, .25);
+    border-radius: 4px;
+    background: rgba(197, 168, 128, .05)
+}
+
+.opt span {
+    flex: 1;
+    color: var(--silver);
+    font-size: .88rem
+}
+
+.opt .price {
+    font-size: 1.1rem
+}
+
+/* ملاحظة تحت الخدمات */
+.svc-note {
+    margin: 34px auto 0;
+    max-width: 520px;
+    text-align: center;
+    padding: 12px 20px;
+    color: var(--silver2);
+    font-weight: 600;
+    border-top: 1px solid rgba(197, 168, 128, .3);
+    border-bottom: 1px solid rgba(197, 168, 128, .3)
+}
+
+.svc-note span {
+    color: var(--gold);
+    margin: 0 8px;
+    font-size: .85rem
+}
+
+/* مميزات EM: الصورة تملا الصندوق */
+#highlights {
+    background: var(--bg2)
+}
+
+.hl-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px
+}
+
+.hl-grid[hidden] {
+    display: none !important
+}
+
+section#highlights .card {
+    background: var(--bg)
+}
+
+.hl {
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    flex: 0 0 auto;
+    width: 380px;
+    max-width: 100%;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-color: rgba(197, 168, 128, .4);
+    box-shadow: 0 0 26px rgba(197, 168, 128, .08);
+    background: #111214;
+}
+
+.hl img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .6s var(--ease)
+}
+
+.hl:hover img {
+    transform: scale(1.05)
+}
+
+.hl figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 3;
+    padding: 34px 16px 12px;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--silver2);
+    background: linear-gradient(transparent, rgba(16, 17, 19, .92));
+    transition: var(--t) var(--ease)
+}
+
+.hl:hover figcaption {
+    color: var(--gold)
+}
+
+@media(max-width:860px) {
+    .hl {
+        width: 100%;
+        max-width: 420px
+    }
+}
+
+/* شارة: اضغط لعرض الصورة كاملة */
+.hl {
+    cursor: zoom-in
+}
+
+.hl::after {
+    content: "⤢  اضغط لعرض الصورة كاملة";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    padding: 5px 14px;
+    border-radius: 30px;
+    background: rgba(16, 17, 19, .82);
+    border: 1px solid rgba(197, 168, 128, .55);
+    color: var(--gold);
+    font: 600 .74rem 'Cairo', sans-serif;
+    line-height: 1.6;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    pointer-events: none;
+    transition: var(--t) var(--ease);
+}
+
+.hl:hover::after {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #1C1E21;
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(197, 168, 128, .4);
+}
