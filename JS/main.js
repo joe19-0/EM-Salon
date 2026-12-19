@@ -279,7 +279,7 @@ const animTargets = [
     '.pl',
     'form>*',
     '.info-list li', '.map',
-    '.svc-note', '.offers-title', '.offers-sub',
+    '.svc-note', '.trust-banner', '.offers-title', '.offers-sub',
     'footer'
 ].join(',');
 
