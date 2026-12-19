@@ -966,7 +966,7 @@ footer {
 }
 
 /* mobile */
-@media(max-width:930px) {
+@media(max-width:990px) {
     .burger {
         display: block
     }
