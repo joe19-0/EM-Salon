@@ -14,20 +14,34 @@ const setMenuOpen = open => {
     menu.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
 };
-burger.onclick = () => setMenuOpen(!menu.classList.contains('open'));
+burger.onclick = e => {
+    e.stopPropagation();
+    setMenuOpen(!menu.classList.contains('open'));
+};
 $$('#menu a').forEach(a => a.onclick = () => setMenuOpen(false));
+document.addEventListener('click', e => {
+    if (menu.classList.contains('open') && !e.target.closest('nav')) setMenuOpen(false);
+});
 
 /* ---------- تبويبات الخدمات ---------- */
 $$('[data-target]').forEach(btn => btn.onclick = () => {
-    $$('[data-target]').forEach(b => b.classList.remove('on'));
+    $$('[data-target]').forEach(b => {
+        b.classList.remove('on');
+        b.setAttribute('aria-selected', 'false');
+    });
     btn.classList.add('on');
+    btn.setAttribute('aria-selected', 'true');
     $$('#services .panel').forEach(p => p.hidden = p.id !== btn.dataset.target);
 });
 
 /* ---------- فلتر المعرض ---------- */
 $$('[data-filter]').forEach(btn => btn.onclick = () => {
-    $$('[data-filter]').forEach(b => b.classList.remove('on'));
+    $$('[data-filter]').forEach(b => {
+        b.classList.remove('on');
+        b.setAttribute('aria-pressed', 'false');
+    });
     btn.classList.add('on');
+    btn.setAttribute('aria-pressed', 'true');
     const f = btn.dataset.filter;
     $$('#galGrid .gal').forEach(g => g.hidden = !(f === 'all' || g.dataset.cat === f));
 });
@@ -59,49 +73,47 @@ const closeLb = () => {
     lastFocused?.focus?.();
     lastFocused = null;
 };
+
+$$('#galGrid .gal, #placeGrid .pl').forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    const cap = card.querySelector('figcaption');
+    const img = card.querySelector('img');
+    const label = cap?.textContent.trim() || img?.alt || 'عرض الوسائط';
+    card.setAttribute('aria-label', label);
+});
+
 $('#galGrid').onclick = e => openLightbox(e.target.closest('.gal'));
 $('#placeGrid').onclick = e => openLightbox(e.target.closest('.pl'));
+$('#offersCard').onclick = () => openLightbox($('#offersCard'));
+$('#highlights').addEventListener('click', e => openLightbox(e.target.closest('.hl')));
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        closeLb();
+        setMenuOpen(false);
+        return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.gal, .pl, #offersCard, .hl');
+        if (card) {
+            e.preventDefault();
+            openLightbox(card);
+        }
+    }
+});
+
 lb.onclick = e => { if (e.target === lb || e.target === lbClose) closeLb(); };
-addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
-/* ---------- العروض: فتح الصورة في الـ Lightbox ---------- */
-$('#offersCard').onclick = () => {
-    const m = $('#offersCard img');
-    if (!m || m.style.display === 'none') return;
-    lbIn.innerHTML = `<img src="${m.getAttribute('src')}" alt="">`;
-    lb.classList.add('on');
-};
-
-/* ---------- مميزات EM: التبويبات + فتح الصور في الـ Lightbox ---------- */
+/* ---------- مميزات EM: التبويبات ---------- */
 $$('[data-hl]').forEach(btn => btn.onclick = () => {
-    $$('[data-hl]').forEach(b => b.classList.remove('on'));
+    $$('[data-hl]').forEach(b => {
+        b.classList.remove('on');
+        b.setAttribute('aria-selected', 'false');
+    });
     btn.classList.add('on');
+    btn.setAttribute('aria-selected', 'true');
     $$('#highlights .panel').forEach(p => p.hidden = p.id !== btn.dataset.hl);
-});
-
-$('#highlights').addEventListener('click', e => {
-    const card = e.target.closest('.hl');
-    if (!card) return;
-    const m = card.querySelector('img');
-    if (!m || m.style.display === 'none') return;
-    lbIn.innerHTML = `<img src="${m.getAttribute('src')}" alt="">`;
-    lb.classList.add('on');
-});
-
-/* ---------- أدوات: تحكم الفيديو ---------- */
-$$('.tool').forEach(card => {
-    const v = card.querySelector('video');
-    if (!v) return;
-    const pp = card.querySelector('.pp'), mt = card.querySelector('.mt');
-    if (pp) {
-        pp.onclick = () => {
-            if (v.paused) { v.play(); pp.textContent = '⏸'; }
-            else { v.pause(); pp.textContent = '▶'; }
-        };
-    }
-    if (mt) {
-        mt.onclick = () => { v.muted = !v.muted; mt.textContent = v.muted ? '🔇' : '🔊'; };
-    }
 });
 
 /* ---------- قائمة الحلاقين في الحجز (من كروت الفريق ما عدا المدير) ---------- */
@@ -137,6 +149,7 @@ function setError(input, msg) {
     if (!err) {
         err = document.createElement('small');
         err.className = 'err';
+        err.setAttribute('role', 'alert');
         err.style.cssText = 'display:block;color:#e57373;font-size:.8rem;margin-top:4px';
         box.appendChild(err);
     }
@@ -259,8 +272,6 @@ $('#qrToggle').onclick = () => {
 };
 
 /* ---------- أنيميشن الصفحة: كل Refresh يبدأ من الأول، وكل عنصر يتحرك مرة واحدة ---------- */
-$$('.rv').forEach(el => el.classList.remove('rv'));
-
 const animTargets = [
     '.title', '.sub', '.tabs',
     '.hero>*:not(br)',
@@ -275,19 +286,21 @@ const animTargets = [
 const animItems = $$(animTargets);
 const groupCount = new Map();
 
-const io = new IntersectionObserver(entries => entries.forEach(x => {
-    if (!x.isIntersecting) return;
-    x.target.classList.add('in');   // يتحرك
-    io.unobserve(x.target);         // وبعدها نوقف المراقبة: مش هيتكرر ولا يتقل على الموقع
-}), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(x => {
+        if (!x.isIntersecting) return;
+        x.target.classList.add('in');   // يتحرك
+        io.unobserve(x.target);         // وبعدها نوقف المراقبة: مش هيتكرر ولا يتقل على الموقع
+    }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 
-animItems.forEach(el => {
-    el.classList.add('rv');
-    const n = groupCount.get(el.parentElement) || 0;
-    groupCount.set(el.parentElement, n + 1);
-    el.style.setProperty('--d', Math.min(n, 6) * 0.1 + 's');
-    io.observe(el);
-});
+    animItems.forEach(el => {
+        el.classList.add('rv');
+        const n = groupCount.get(el.parentElement) || 0;
+        groupCount.set(el.parentElement, n + 1);
+        el.style.setProperty('--d', Math.min(n, 6) * 0.1 + 's');
+        io.observe(el);
+    });
+}
 
 /* ---------- الصوت: مرة واحدة فقط في الجلسة ---------- */
 const audio = $('#bg'), snd = $('#snd');
