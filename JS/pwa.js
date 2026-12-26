@@ -32,6 +32,13 @@
         return /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Chrome|Android/i.test(ua);
     };
 
+    // Register Service Worker safely on page load
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+    }
+
     if (isStandalone()) return;
 
     let deferredPrompt = null;
@@ -279,8 +286,7 @@
         if (kind === 'ios') {
             bodyHtml = `
                 <p>
-                    اضغط على زر المشاركة ${shareIconSvg} <strong>Share</strong> أسفل الشاشة،
-                    ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong> (Add to Home Screen).
+                    اضغط على ${shareIconSvg} <strong>Share</strong> ثم <strong>Add to Home Screen</strong>.
                 </p>
             `;
         } else if (location.protocol === 'file:') {
@@ -391,7 +397,7 @@
                 <div class="em-pwa-title">نزّل تطبيق EM Salon</div>
                 <div class="em-pwa-text">${
                     isIosSafari
-                        ? `اضغط ${shareIconSvg} المشاركة ← إضافة إلى الشاشة الرئيسية`
+                        ? `اضغط على ${shareIconSvg} Share ثم Add to Home Screen`
                         : 'وصول سريع للحجز والعروض من شاشتك الرئيسية.'
                 }</div>
             </div>
@@ -414,7 +420,14 @@
     };
 
     const init = () => {
-        if (isStandalone()) return;
+        // Register Service Worker safely on page load
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+    }
+
+    if (isStandalone()) return;
         createFab();
         createBanner();
     };
